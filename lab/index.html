@@ -1,0 +1,320 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data:;connect-src 'none'"><title>Growth Investment Lab</title>
+<style>
+*{box-sizing:border-box}body{--bg:#f4f6f7;--card:white;--t:#152d34;--m:#526b72;--l:#dde5e8;--a:#006d61;--soft:#dcf4ec;--r:#ae4034;--blue:#435dc2;background:var(--bg);color:var(--t);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0;font-variant-numeric:tabular-nums}body.dark{color-scheme:dark;--bg:#10191f;--card:#19272f;--t:#edf5f5;--m:#afc5ce;--l:#334750;--a:#65ddbb;--soft:#1c403c;--r:#ffa79b;--blue:#a2b3ff}
+aside{background:#102e36;color:white;position:fixed;inset:0 auto 0 0;width:235px;padding:26px 15px;overflow:auto}main{margin-left:235px;padding:24px clamp(14px,3vw,54px);max-width:1640px}header,.row,.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header,.row{justify-content:space-between}header{padding-bottom:19px;border-bottom:1px solid var(--l)}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3vw,37px);letter-spacing:-.04em;line-height:1.15;margin:7px 0}h2{font-size:18px;letter-spacing:-.02em;margin-bottom:12px}h3{font-size:15px;margin:12px 0 5px}p,small,label{color:var(--m)}p{max-width:84ch;margin:6px 0 12px}small,label{font-size:12px}button,input,select,.upload{font:inherit;background:var(--card);border:1px solid var(--l);border-radius:9px;color:var(--t);padding:9px 12px;max-width:100%;min-width:0}button,.upload,summary{cursor:pointer;font-weight:600}button:hover,.upload:hover{border-color:var(--a)}input[type=number]{color:var(--blue);font-weight:550;width:100%;font-size:15px}input[type=range]{width:100%;accent-color:var(--a)}label{display:flex;flex-direction:column;justify-content:end;gap:4px}select{font-size:14px}.primary,button.on{background:var(--a);color:var(--card);border-color:transparent}.brand{font-size:21px;font-weight:700;line-height:1.1;letter-spacing:-.6px;padding:0 10px 24px;display:flex;gap:10px;align-items:center}.brand svg{width:37px}nav button{display:flex;gap:11px;width:100%;background:none;color:#c5d7dc;text-align:left;border:0;padding:13px 10px;font-size:13px;white-space:nowrap}nav button.active{background:#b3f5d9;color:#103e39}nav button:hover{background:#ffffff1a;color:white}nav b{opacity:.68;font-weight:500}.tag{font-weight:700;color:var(--a);letter-spacing:1.5px;text-transform:uppercase;font-size:11px}.title{margin:24px 0 18px}.badge{display:inline-block;background:var(--soft);color:var(--a);padding:5px 10px;border-radius:20px;font-size:12px;font-weight:600}
+section,.k{border:1px solid var(--l);background:var(--card);padding:20px;border-radius:16px;margin-bottom:15px;min-width:0}.grid,.cards,.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.k{padding:16px;display:flex;flex-direction:column;justify-content:space-between}.k strong{font-size:clamp(19px,1.8vw,28px);line-height:1.24;letter-spacing:-.04em;margin:8px 0;overflow-wrap:anywhere}.k:first-child{background:#103b41;color:white}.k:first-child small{color:#c3dfdd}.pos{color:var(--a)}.neg{color:var(--r)}.fields{grid-template-columns:repeat(auto-fit,minmax(145px,1fr));margin:12px 0}.scroll{overflow:auto}table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;text-align:right;white-space:nowrap}th,td{padding:11px 10px;border-bottom:1px solid var(--l)}th{font-size:12px;color:var(--m);font-weight:600;background:var(--bg)}tr>*:first-child{text-align:left;position:sticky;left:0;background:var(--card);font-weight:600}tr:last-child td{border-bottom:0}td input[type=number]{min-width:96px;padding:7px;font-size:13px}tr.focus td,.focus{background:var(--soft)}.note{padding:13px 16px;border-radius:10px;background:var(--soft);color:var(--a);margin:10px 0}.warn{color:var(--r);border:1px solid var(--r);padding:12px;border-radius:10px;margin-bottom:12px}.bar{height:10px;border-radius:4px;background:var(--bg);overflow:hidden;margin:6px 0 14px}.bar i{display:block;height:100%;background:var(--a);border-radius:4px}.plot{width:100%;display:block;max-height:300px}summary{color:var(--a);margin:10px 0}footer{margin:24px 0;color:var(--m);font-size:12px}#msg:empty{display:none}#msg{padding:10px 0;color:var(--r)}.upload{font-size:14px}
+@media(max-width:1150px){.cards{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:100%}.grid section{margin-bottom:0}.grid{margin-bottom:15px}}
+@media(max-width:860px){aside{position:static;width:auto;padding:12px}.brand{font-size:17px;padding:2px 6px 12px}.brand br{display:none}.brand svg{width:28px}nav{display:flex;overflow:auto}nav button{width:auto;flex-shrink:0}main{margin:0;padding:13px}section{padding:13px}.k{padding:12px}header{gap:7px}.tools{gap:6px}.cards{gap:8px}.fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}button,select,.upload{padding:8px}tr>*:first-child{white-space:normal;min-width:105px;max-width:144px}.title{margin:15px 0}}
+</style><body><aside><div class="brand"><svg viewBox="0 0 42 42"><rect width="42" height="42" rx="11" fill="#b3f5d9"/><path d="M9 29V19M20 29V14M31 29V8" stroke="#103b41" stroke-width="6"/></svg><span>Growth<br> Investment Lab</span></div><nav id="nav"></nav></aside><main><header id="head"></header><div id="msg" role="alert"></div><div id="view"></div><footer id="foot"></footer></main><script>
+'use strict';
+const days=[20,30,90,180,360], names=['Рефералы','Реактивация','Авито','hh.ru','VK','Директ','Партнёры'];
+const $=id=>document.getElementById(id);
+const nt=(x,d=0)=>x==null?'—':new Intl.NumberFormat('ru-RU',{maximumFractionDigits:d}).format(x);
+const rub=x=>x==null?'—':nt(x)+' ₽';
+const pr=x=>x==null?'—':nt(x*100,1)+'%';
+const cityFactors={'Северный':[1,1,1],'Речной':[.72,.88,.92],'Озёрный':[.48,.8,.85]};
+function fixture(city,i) {
+ const [v,o,m]=cityFactors[city], b=i<2, p=i===6;
+ const proxy=city==='Озёрный'&&i===5;
+ return {city,i,proxy,mode:'CPC',volume:Math.round((b?1000:p?420:4000)*v),baseLead:36,clickLead:10,leadActive:[31,27,25,25,22,21,33][i],
+  cap:Math.round((p?110:95)*v),leadDays:[5,3,7,8,9,10,12][i]+({'Северный':0,'Речной':2,'Озёрный':4}[city]),needDays:7,cpc:18,cpl:165,bonus:750,x:20,window:30,override:false,partner:160,fixed:0,
+  rows:days.map((d,j)=>({d,by:[71,85,96,99,100][j],orders:[11,19,51,110,207][j]*(p?1.18:1)*(proxy?.88:o),
+   bonus:[27,55,55,55,55][j],paid:[11,22,47,73,87][j]*o,
+   incA:[52,62,65,67,67][j],incO:[49,58,63,66,68][j],
+   baseA:Math.round([950,1100,1500,2100,3200][j]*v),baseO:Math.round([18000,26000,78000,157000,314000][j]*v),
+   margin:Math.round(112*m),demand:Math.round([800,1300,5500,7000,10000][j]*v),other:0}))
+ };
+}
+function urgency(s){
+ const known=x=>Number.isFinite(x)&&x>=0;
+ if(!known(s.leadDays)||!known(s.needDays))return {status:'unknown',delta:null};
+ const delta=s.leadDays-s.needDays;
+ return {status:delta>0?'risk':'fits',delta};
+}
+function calc(s,early=false) {
+ const b=s.i<2, p=s.i===6;
+ const valid=(x,lo=0,hi=Infinity)=>Number.isFinite(x)&&x>=lo&&x<=hi;
+ const pct=x=>valid(x,0,100)?x/100:null;
+ const product=(...xs)=>xs.some(x=>x===null)?null:xs.reduce((a,x)=>a*x,1);
+ const div=(a,b)=>a===null||!(b>0)?null:a/b;
+ const volume=valid(s.volume)?s.volume:null;
+ const leads=early?s.actual:b?product(volume,pct(s.baseLead)):p?volume:product(volume,pct(s.clickLead));
+ const uncapped=product(leads,pct(s.leadActive)), active=uncapped!==null&&valid(s.cap)?Math.min(uncapped,s.cap):null;
+ const ad=early?s.media:b||p||s.mode==='Нет'?0:s.mode==='CPC'?product(volume,valid(s.cpc)?s.cpc:null):product(leads,valid(s.cpl)?s.cpl:null);
+ const targetMatch=valid(s.x,1)&&valid(s.window,1)&&(s.override||(s.x===20&&s.window===30));
+ const validCurve=(key)=>s.rows.every((r,j)=>r[key]===null||j===0||s.rows[j-1][key]===null||r[key]>=s.rows[j-1][key]);
+ const payoutCurve=validCurve('bonus')&&s.rows.every((r,j)=>r.d<=s.window||!j||s.rows[j-1].d<s.window||r.bonus===s.rows[j-1].bonus);
+ const rows=s.rows.map(r=>{
+  const grossA=product(active,validCurve('by')?pct(r.by):null),grossO=product(grossA,validCurve('orders')&&valid(r.orders)?r.orders:null);
+  const addedA=product(grossA,pct(r.incA)), rawOrders=product(grossO,pct(r.incO));
+  const residual=valid(r.demand)&&valid(r.other)?Math.max(0,r.demand-r.other):null;
+  const addedO=rawOrders===null||residual===null?null:Math.min(rawOrders,residual);
+  const variable=b?(targetMatch&&payoutCurve?product(active,pct(r.bonus),valid(s.bonus)?s.bonus:null):null):
+   p?product(grossA,valid(r.paid,0,Math.min(100,r.orders??-1))?r.paid:null,valid(s.partner)?s.partner:null):0;
+  const cost=ad===null||variable===null||!valid(s.fixed)?null:ad+variable+s.fixed;
+  const contrib=product(addedO,Number.isFinite(r.margin)?r.margin:null), net=contrib===null||cost===null?null:contrib-cost;
+  return {d:r.d, grossA, grossO, addedA, addedO, rawOrders,residual,ad,variable,cost,contrib,net, roi:div(net,cost),
+    gA:div(addedA,r.baseA),gO:div(addedO,r.baseO),cac:div(cost,grossA),cpio:div(cost,addedO),
+    capA:active!==null&&active<uncapped, capO:rawOrders!==null&&residual!==null&&rawOrders>residual };
+ });
+ return {leads,rows,payback:rows.find(r=>r.cost>0&&r.net!==null&&r.net>=0)?.d??null,targetMatch,payoutCurve};
+}
+function forecast(s){
+ if(!Number.isSafeInteger(s.actual)||s.actual<=0||!Number.isSafeInteger(s.passed)||s.passed<0||s.passed>s.actual||!Number.isFinite(s.after)||s.after<0||s.after>100||!Number.isFinite(s.media)||s.media<0)return null;
+ const leadActive=s.passed/s.actual*s.after;
+ return {...calc({...s,leadActive},true),leadActive};
+}
+let en=true,dark=matchMedia('(prefers-color-scheme: dark)').matches,page=0,ci=0,ch=2,j=2,dirty=false,imported=false;
+const tr=(a,b)=>en?b:a,t=s=>s.split('|')[+en]||s.split('|')[0],fmt=(x,n=0)=>x==null||!isFinite(x)?'—':x.toLocaleString(en?'en-US':'ru-RU',{maximumFractionDigits:n}),money=x=>x==null?'—':fmt(x,Math.abs(x)<100?2:0)+' ₽',percent=x=>x==null?'—':fmt(100*x,1)+'%',div=(a,b)=>a!=null&&b>1e-9?a/b:null,delta=(a,b)=>a-b,sum=a=>a.reduce((x,y)=>x+y,0),D=i=>'D'+days[i],cn=i=>en?['Referrals','Reactivation','Avito','hh.ru','VK','Direct','Partners'][i]:names[i],city=i=>en?['North','Riverside','Lakeside'][i]:Object.keys(cityFactors)[i],esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
+const sections=['Обзор|Executive dashboard','Юнит-экономика|Unit economics','Оптимизация бюджета|Budget optimizer','Насыщение|Saturation curves','Когорты|Cohort analytics','Сценарии|Scenario planning','Креативы|Creative lab','Эксперименты|Experimentation','Прибыли и убытки|P&L','Методология|Methodology'];
+function seed(){return Object.keys(cityFactors).map((city,c)=>names.map((_,i)=>{let a=fixture(city,i),r=calc(a);return {...a,actual:Math.round(r.leads),passed:Math.round(r.leads*.5),after:50,media:r.rows[0].ad,bend:[.55,.65,.38,.42,.49,.59,.35][i]*100,min:0,max:200}}))}
+let plans=seed(),cohorts=[],g={budget:500000,objective:0,step:10000,spend:100,swing:20,conv:0,price:0,ret:0,success:3,wins:10,test:3000,prod:1500,life:30,confidence:1,scale:1500,trial:4500,share:15,target:2000,n1:1000,n0:1000,x1:150,x0:100,exp:50000,unit:240,overhead:20000,goal:3000,metric:0,anchor:0};
+let s,R,r,pool,plan,forecasted,refs=[],exportRows=[];
+const btn=(a,label,cls='')=>'<button class="'+cls+'" data-act="'+a+'">'+label+'</button>',opt=(k,arr,v)=>'<select aria-label="'+esc(k)+'" data-opt="'+k+'">'+arr.map((x,i)=>'<option value="'+i+'" '+(i===v?'selected':'')+'>'+x+'</option>').join('')+'</select>',sec=(title,x)=>'<section><h2>'+t(title)+'</h2>'+x+'</section>',note=x=>'<div class="note">'+x+'</div>',warn=x=>'<div class="warn">'+x+'</div>',fields=x=>'<div class="fields">'+x+'</div>',grid=(x,y)=>'<div class="grid">'+x+y+'</div>',line=x=>'<p>'+t(x)+'</p>',row=(a,b)=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>',tone=x=>'<span class="'+(x<0?'neg':'pos')+'">'+money(x)+'</span>';
+function num(o,k,l,min=0,max=1e10,step='any'){let id=refs.push([o,k])-1;let input='<input aria-label="'+esc(t(l)||k)+'" data-id="'+id+'" type="number" step="'+step+'" min="'+min+'" max="'+max+'" value="'+o[k]+'">';return l?'<label>'+t(l)+input+'</label>':input}
+function cards(a){return '<div class="cards">'+a.map(([l,x,h])=>{exportRows.push([t(l),x,h||'']);return '<div class="k"><small>'+t(l)+'</small><strong>'+x+'</strong><small>'+(h||'')+'</small></div>'}).join('')+'</div>'}
+function table(head,rows,focus=-1){let clean=x=>String(x).replace(/<input[^>]*value="([^"]*)"[^>]*>/g,'$1').replace(/<[^>]+>/g,'');exportRows.push([],head.map(t),...rows.map(a=>a.map(clean)));return '<div class="scroll"><table><thead><tr>'+head.map(x=>'<th>'+t(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map((a,i)=>'<tr class="'+(focus===i?'focus':'')+'">'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function bars(labels,vals,f=money){let peak=Math.max(1,...vals.map(Math.abs));return labels.map((x,i)=>row(x,f(vals[i]))+'<div class="bar"><i style="width:'+100*Math.abs(vals[i])/peak+'%;background:'+(vals[i]<0?'var(--r)':'var(--a)')+'"></i></div>').join('')}
+function plot(xs,ys,format,idx=-1){let hi=Math.max(...ys,1),lo=Math.min(...ys,0),X=i=>80+i*465/(xs.length-1),Y=y=>184-155*(y-lo)/(hi-lo),pt=ys.map((y,i)=>X(i)+','+Y(y)).join(' ');return '<svg class="plot" viewBox="0 0 590 225" role="img"><g font-size="12" fill="currentColor">'+[hi,(hi+lo)/2,lo].map(v=>'<text text-anchor="end" x="73" y="'+(Y(v)+4)+'">'+format(v,1)+'</text><path d="M80 '+Y(v)+'H545" stroke="var(--l)"/>').join('')+'<polygon points="80,'+Y(0)+' '+pt+' 545,'+Y(0)+'" fill="var(--a)" opacity=".09"/><polyline fill="none" stroke="var(--a)" stroke-width="3" points="'+pt+'"/>'+ys.map((y,i)=>'<circle cx="'+X(i)+'" cy="'+Y(y)+'" r="'+(i===idx?7:3)+'" fill="'+(i===idx?'var(--blue)':'var(--a)')+'"><title>'+xs[i]+' · '+format(y)+'</title></circle>'+(i%Math.ceil(xs.length/6)===0||i===xs.length-1?'<text text-anchor="middle" x="'+X(i)+'" y="211">'+xs[i]+'</text>':'')).join('')+'</g></svg>'}
+function setup(){s=plans[ci][ch];R=calc(s);r=R.rows[j];forecasted=forecast(s);pool=plans[ci].map(a=>calc(a).rows[j]);plan=pool.map(a=>a.cost)}
+function portfolio(b,idx=j){
+ const list=plans[ci],base=idx===j?pool:list.map(a=>calc(a).rows[idx]);
+ let aa=base.map((v,i)=>{let a=list[i],z=div(b[i]-a.fixed,v.cost-a.fixed)||0,k=a.bend/100;return z<=0?0:Math.min(a.cap*a.rows[idx].by/100,v.grossA*z/(1-k+k*z))});
+ let oo=aa.map((x,i)=>x*list[i].rows[idx].orders*list[i].rows[idx].incO/100),o=Math.min(base[0].residual,sum(oo)),cost=sum(b),a=sum(aa),add=sum(aa.map((x,i)=>x*list[i].rows[idx].incA/100)),con=o*list[0].rows[idx].margin;
+ return {a,add,o,cost,con,net:con-cost,roi:div(con-cost,cost),cac:div(cost,a),cpio:div(cost,o),aa,oo,limited:sum(oo)>o+1e-6}}
+function optimize(){let b=plan.map((v,i)=>v*plans[ci][i].min/100),max=plan.map((v,i)=>v*plans[ci][i].max/100),score=['net','o','add'][g.objective],cur=portfolio(b);if(cur.cost>g.budget+1e-6)return null;
+ for(let h=0;h<1050&&cur.cost<g.budget-.001;h++){let best=0,pick=null;
+ for(let i=0;i<7;i++){let d=Math.min(Math.max(g.budget/1000,1),max[i]-b[i],g.budget-cur.cost);if(d<=1e-6)continue;
+ if(!b[i]&&plans[ci][i].fixed)d=Math.min(d+plans[ci][i].fixed,max[i],g.budget-cur.cost);
+ let trial=b.slice();trial[i]+=d;let v=portfolio(trial),gain=(v[score]-cur[score])/d;if(gain>best+1e-10){best=gain;pick=[trial,v]}}
+ if(!pick)break;[b,cur]=pick}
+ return {b,...cur}}
+function summary(v){return cards([['Расходы|Spend',money(v.cost),city(ci)+' · '+D(j)],['Доп. заказы|Incremental orders',fmt(v.o), 'CPIO '+money(v.cpio)],['Активации|Activations',fmt(v.a,1),'CAC '+money(v.cac)],['Вклад после затрат|Net contribution',money(v.net),'ROI '+percent(v.roi)]])}
+function overview(){let v=portfolio(plan),best=optimize(),net=days.map((d,i)=>portfolio(plans[ci].map(a=>calc(a).rows[i].cost),i).net);
+ return summary(v)+note(t('От сценария к данным · |From assumptions to evidence · ')+btn('p9',t('Проверка MMM и методология →|MMM validation and methodology →')))+grid(sec('Вклад после привлечения · ₽|Net contribution · ₽',plot(days.map((_,i)=>D(i)),net,x=>fmt(x/1000,1)+'k',j)+line('Каждая точка — накопленный результат от запуска.|Each point is cumulative from launch.')),sec('Бюджет по каналам|Spend by channel',bars(names.map((_,i)=>cn(i)),plan)))+
+ sec('Что проверить|Decision notes',line('Подсказки рассчитаны по правилам модели для семи каналов города.|Rule-based checks across the seven channels in this city.')+(v.limited?warn(t('Дополнительные заказы упираются в спрос города. Сначала проверьте остаток спроса.|Orders hit the city limit. Check remaining demand before scaling.')):'')+(best?note(t('При лимите бюджета |At a budget ceiling of ')+money(g.budget)+t(' расчётный вклад после затрат составит | modeled net contribution is ')+money(best.net)+t('. Разница с планом |. Delta vs plan ')+tone(best.net-v.net)+'.'):'')+line('Риск опоздания по медиане выхода|Median activation time exceeds deadline')+plans[ci].map((a,i)=>a.leadDays>a.needDays?cn(i)+' +'+(a.leadDays-a.needDays)+'d':'').filter(Boolean).join(' · ')+ '<div class="tools" style="margin-top:16px">'+btn('p2',t('Сравнить бюджеты →|Compare allocations →'),'primary')+btn('p1',t('Изменить параметры|Edit inputs'))+'</div>')}
+
+const rowDefs=[['by','Активация к дате, %|Activated by date, %',100],['orders','Заказы / актив|Orders / active'],['bonus','Доля выплат, %|Paid share, %',100],['paid','Оплачиваемые заказы / актив|Billable orders / active',100],['incA','Инкр. активов, %|Incremental share, active %',100],['incO','Инкр. заказов, %|Incremental share, orders %',100],['baseA','База активов|Baseline active'],['baseO','База заказов|Baseline orders'],['margin','Вклад за заказ, ₽|Unit contribution, ₽'],['demand','Спрос города|City demand'],['other','Занято вне плана|Reserved outside plan']];
+function unit(){let a=ch<2,b=ch===6,paid=!a&&!b,f=forecasted?.rows[j],N=(k,l,m)=>num(s,k,l,0,m);
+let controls=fields(N('volume',a?'База|Base':b?'Лиды|Leads':'Клики|Clicks')+N('cap','Лимит активов|Activation cap')+(b?'':N(a?'baseLead':'clickLead',a?'База → лид, %|Base → lead, %':'Клик → лид, %|Click → lead, %',100))+N('leadActive','Лид → актив, %|Lead → active, %',100)+N('fixed','Фикс. расход, ₽|Fixed cost, ₽')+N('leadDays','Медиана выхода, дн.|Median lead time, days')+N('needDays','Срок выхода, дн.|Deadline, days')+(a?N('bonus','Бонус, ₽|Reward, ₽')+num(s,'x','Цель, заказов|Order target',1)+num(s,'window','Срок бонуса, дн.|Reward days',1)+'<label>'+t('Доли проверены|Payouts verified')+opt('override',[t('Нет|No'),t('Да|Yes')],+s.override)+'</label>':b?N('partner','₽ / оплач. заказ|₽ / billable order'):opt('mode',['CPC','CPL',t('Нет|None')],['CPC','CPL','Нет'].indexOf(s.mode))+N('cpc','CPC, ₽')+N('cpl','CPL, ₽')));
+let met=[['Лиды|Leads',null],['Активы|Active','grossA'],['Все заказы|Gross orders','grossO'],['Доп. активы|Extra active','addedA'],['Доп. заказы|Extra orders','addedO'],['Рост активов|Active growth','gA',percent],['Рост заказов|Order growth','gO',percent],['Реклама|Ads','ad',money],['Выплаты|Payouts','variable',money],['Затраты|Cost','cost',money],['CAC','cac',money],['CPIO','cpio',money],['Вклад|Contribution','contrib',money],['После затрат|Net','net',money],['ROI','roi',percent]];
+return sec('Параметры канала|Channel assumptions',btn('reset',t('Сбросить канал|Reset channel'))+controls+line('План одной когорты. При изменении цели или срока бонуса проверьте доли выплат ниже и подтвердите их.|Single cohort plan. Verify and confirm payout shares below after changing reward terms.')+(s.proxy?note(t('Демо-кривая основана на Речном.|Demo curve uses Riverside as proxy.')):'')+(s.leadDays>s.needDays?warn(t('Медиана превышает срок на |Median exceeds deadline by ')+fmt(s.leadDays-s.needDays)+' d'):'')+(r.capA||r.capO?note(t('Достигнут лимит канала или спроса.|Channel or demand cap reached.')):''))+
+sec('Профиль когорты|Cohort profile',line('Последние пять строк общие для всех каналов города. Заказы, активации и выплаты указаны накопительно.|Last five rows apply to all channels in the city. Orders, activations and payouts are cumulative.')+table(['Параметр|Input',...days.map((_,i)=>D(i))],rowDefs.filter(([k])=>k==='bonus'?a:k==='paid'?b:true).map(([k,l,m])=>[t(l),...s.rows.map(x=>num(x,k,'',k==='margin'?-1e8:0,m))])))+
+sec('План канала|Channel plan',row(t('Окупаемость|Payback'),R.payback?'D'+R.payback:'—')+table(['KPI',...days.map((_,i)=>D(i))],met.map(([l,k,F])=>[t(l),...R.rows.map(x=>F?F(x[k]):fmt(k?x[k]:R.leads,1))])))+
+sec('Ранний прогноз|Early forecast',line('Введите лиды одной когорты, прошедших обязательный этап и историческую конверсию после него. Прогноз не меняет план.|Enter leads, completions of a required step and its historical conversion. Forecast leaves the plan intact.')+fields(num(s,'actual','Лиды|Leads',1,1e9,1)+num(s,'passed','Прошли этап|Completed',0,1e9,1)+N('after','Этап → актив, %|Step → active, %',100)+(paid?N('media','Реклама, ₽|Ad cost, ₽'):''))+(f?table([D(j),'CR','Активы|Active','Доп. заказы|Extra orders','Расход|Cost','CAC','CPIO','ROI'],[r,f].map((x,i)=>[t(i?'Прогноз|Forecast':'План|Plan'),percent((i?forecasted.leadActive:s.leadActive)/100),fmt(x.grossA,1),fmt(x.addedO),money(x.cost),money(x.cac),money(x.cpio),percent(x.roi)])):warn(t('Проверьте число лидов и прошедших этап.|Check leads and completions.'))))}
+function optimizer(){let z=optimize(),v=portfolio(plan);return sec('Распределение средств|Allocation',fields(num(g,'budget','Лимит, ₽|Budget ceiling, ₽',1)+'<label>'+t('Цель|Objective')+opt('objective',[t('Вклад после затрат|Net contribution'),t('Доп. заказы|Extra orders'),t('Доп. активы|Extra activations')],g.objective)+'</label>')+line('Границы в % от полного расхода канала. Нулевой план исключает канал. Остаток не тратится, если цель перестала расти.|Bounds as % of channel cost. Zero baseline excludes a channel. Unproductive budget stays unspent.')+table(['Канал|Channel','План|Plan','Min %','Max %','Предложение|Proposal','Δ','За сроком|Late by'],plan.map((x,i)=>[cn(i),money(x),num(plans[ci][i],'min','',0,1000),num(plans[ci][i],'max','',0,1000),z?money(z.b[i]):'—',z?tone(z.b[i]-x):'—',fmt(Math.max(0,plans[ci][i].leadDays-plans[ci][i].needDays))+' d']))+(z?note(t('Свободно |Unspent ')+money(g.budget-z.cost)+t(' · Δ вклада к плану | · Net change vs plan ')+money(z.net-v.net)):warn(t('Минимальные доли выше бюджета. Уменьшите их.|Minimums exceed budget. Reduce them.')))+line('Шаг около 0,1% бюджета. Это приближённый поиск. Срок выхода показан как предупреждение.|Approximate search in ~0.1% increments. Timing is advisory.'))+(z?summary(z)+grid(sec('Текущий план|Current plan',bars(plan.map((_,i)=>cn(i)),plan)),sec('Предложение|Proposal',bars(plan.map((_,i)=>cn(i)),z.b))):'')}
+function saturation(){if(r.cost<=s.fixed)return warn(t('Для кривой задайте ненулевой переменный расход в юнит-экономике.|Enter a positive variable cost in Unit economics to anchor the curve.'));
+ let start=r.cost,step=g.step;
+ function point(x){let b=plan.slice();b[ch]=x;let z=portfolio(b),a=z.aa[ch],o=Math.min(r.residual,z.oo[ch]);return {x,a,o,net:o*s.rows[j].margin-x}}
+ function pair(x){let v=point(x),w=point(x+step);return {...v,mc:div(step,w.a-v.a),mo:div(step,w.o-v.o),mr:(w.net-v.net)/step}}
+ let set=Array.from({length:21},(_,i)=>pair(start*i/10)),v=pair(start*g.spend/100),best=set.reduce((a,b)=>a.net>=b.net?a:b);
+ return sec('Как растут затраты на привлечение|Acquisition response',line('Сценарная кривая отдельного канала. Остальные каналы не занимают спрос в этом расчёте. Рост расходов сравнивается с выбранной точкой.|Single-channel scenario with full residual demand. Marginal metrics compare the selected point with the next step.')+fields(num(g,'step','Шаг, ₽|Step, ₽',1)+num(s,'bend','Насыщение, %|Curvature, %',1,99)+num(g,'spend','Доля плана, %|Plan share, %',0,200,1))+'<input aria-label="Budget %" type="range" min="0" max="200" value="'+g.spend+'" data-range="spend">'+row(money(v.x)+' → '+money(v.x+step),fmt(v.a,1)+' → '+fmt(point(v.x+step).a,1))+
+ note(t('Лучший вклад на сетке 0–200% при расходе |Peak net contribution on the 0–200% grid at ')+money(best.x)+' · '+money(best.net)+(best===set[20]?t(' · максимум на границе| · boundary solution'):'')))+
+ cards([['Средний CAC|Average CAC',money(div(v.x,v.a)),cn(ch)],['Предельный CAC|Marginal CAC',money(v.mc),t('Δ затрат / Δ активов|Δ cost / Δ active')],['Предельный CPIO|Marginal CPIO',money(v.mo),t('Δ затрат / Δ доп. заказов|Δ cost / Δ extra orders')],['Предельный ROI|Marginal ROI',percent(v.mr),'+'+money(step)]])+
+ grid(sec('Активации × расход, тыс. ₽|Activations vs spend, ₽k',plot(set.map(x=>fmt(x.x/1000,1)),set.map(x=>x.a),fmt,Math.round(g.spend/10))),sec('Вклад × расход, тыс. ₽|Net vs spend, ₽k',plot(set.map(x=>fmt(x.x/1000,1)),set.map(x=>x.net),x=>fmt(x/1000,1)+'k',set.indexOf(best))))+
+ sec('Экономика шага|Step economics',line('Прочерк при нулевом приросте означает, что дополнительные деньги не дают прироста.|A dash on a flat response means no incremental volume.')+table(['₽','Активы|Active','CAC','Marginal CAC','CPIO','Marginal CPIO','ROI','Marginal ROI'],set.map(x=>[money(x.x),fmt(x.a,1),money(div(x.x,x.a)),money(x.mc),money(div(x.x,x.o)),money(x.mo),percent(div(x.net,x.x)),percent(x.mr)]),set.indexOf(best)))}
+function scenarios(){let run=(c,m,u)=>{let a=structuredClone(s);a.leadActive=Math.min(100,a.leadActive*(1+c/100));a.rows.forEach(x=>{x.margin*=1+m/100;x.orders*=1+u/100;x.paid=Math.min(x.orders,100,x.paid*(1+u/100))});return calc(a).rows[j]},sw=g.swing;
+ let data=[[t('Осторожный|Downside'),-sw,-sw,-sw],[t('План|Plan'),0,0,0],[t('Оптимистичный|Upside'),sw,sw,sw],[t('Ваш вариант|Custom'),g.conv,g.price,g.ret]];
+ let custom=run(g.conv,g.price,g.ret);
+ return sec('Изменения относительно плана, %|Relative changes vs plan, %',fields(...[num(g,'conv','Конверсия|Conversion',-100,200)+num(g,'price','Вклад за заказ|Unit contribution',-100,200)+num(g,'ret','Заказы на актив|Orders per active',-100,200)+num(g,'swing','Диапазон ±%|Range ±%',1,90)])+table(['Сценарий|Scenario','CR Δ','₽ Δ','Заказы Δ|Orders Δ','CAC','CPIO','ROI','Вклад после затрат|Net'],data.map(([l,c,m,u])=>{let v=run(c,m,u);return [l,c+'%',m+'%',u+'%',money(v.cac),money(v.cpio),percent(v.roi),tone(v.net)]}),3))+
+ sec('Чувствительность вклада · ₽|Net sensitivity · ₽',line('Меняем один параметр, остальные остаются на уровне плана.|One variable changes at a time.')+table(['Фактор|Driver',...[-sw,0,sw].map(x=>x+'%')],['Конверсия|Conversion','Вклад за заказ|Contribution per order','Заказы на актив|Orders per active'].map((l,i)=>[t(l),...[-sw,0,sw].map(v=>tone(run(...[0,1,2].map(k=>k===i?v:0)).net))])))+note(t('Изменение вклада в вашем варианте |Change in net contribution in your scenario ')+money(custom.net-r.net))}
+
+function creative(){let p=g.success/100,k=g.wins,c=[.8,.9,.95][g.confidence],avg=Math.ceil(k/p);
+ function chance(n){if(p===1)return n>=k?1:0;let l=n*Math.log1p(-p),total=0;for(let i=0;i<k&&i<=n;i++){total+=Math.exp(l);l+=Math.log((n-i)/(i+1)*p/(1-p))}return 1-total}
+ let lo=k,hi=avg;while(chance(hi)<c)hi*=2;while(lo<hi){let mid=Math.floor((hi+lo)/2);if(chance(mid)>=c)hi=mid;else lo=mid+1}
+ return sec('План производства|Production plan',fields(num(g,'success','Доля успешных, %|Win rate, %',.01,100)+num(g,'wins','Нужно успешных|Required wins',1,500,1)+num(g,'prod','Производство, ₽/шт.|Production, ₽ each')+num(g,'test','Тест, ₽/шт.|Media test, ₽ each')+num(g,'life','Срок жизни, дн.|Lifespan, days',1,365,1)+'<label>'+t('Вероятность цели|Target probability')+opt('confidence',['80%','90%','95%'],g.confidence)+'</label>')+line('Успех — креатив проходит ваш порог CAC при нужном объёме. Для независимых тестов с постоянной вероятностью успеха.|Define a win by your CAC and volume cutoffs. Assumes independent trials and constant win probability.'))+
+ cards([['Тестов по ожиданию|Expected plan',fmt(avg),percent(chance(avg))+' ≥ '+k],['С запасом|Confidence plan',fmt(lo),percent(c)],['Стоимость цикла|Cycle cost',money(lo*(g.prod+g.test)),g.life+' d'],['Тестов за 30 дней|Tests per 30 days',fmt(Math.ceil(30*lo/g.life)),t('При полной замене|Full rotation')]])+
+ sec('Бюджет цикла|Cycle budget',bars([t('Производство|Production'),t('Тесты|Testing')],[lo*g.prod,lo*g.test])+note(t('Ожидаемая стоимость успешного креатива |Expected cost per winner ')+money((g.prod+g.test)/p))+line('Шаблон тегов для сравнения идей: аудитория / проблема / обещание / герой / формат / версия.|Tag template for comparing ideas: audience / problem / promise / actor / format / version.')+btn('tags',t('Скачать шаблон тегов|Download tag template')))}
+function experiment(){let a=g.budget*(1-g.share/100)/g.scale,b=g.budget*g.share/100/g.trial,c=g.budget/(a+b),d=1/g.scale-1/g.trial,max=g.trial<=g.target?1:g.scale>g.target?null:(1/g.scale-1/g.target)/d,ok=g.x1<=g.n1&&g.x0<=g.n0,u=g.x1/g.n1,v=g.x0/g.n0,x=(u-v)*g.n1;
+ return sec('Масштабирование и тесты|Scale vs test',fields(num(g,'budget','Бюджет, ₽|Budget, ₽',1)+num(g,'share','Тесты, %|Test share, %',0,100)+num(g,'scale','Scale CAC',1)+num(g,'trial','Test CAC',1)+num(g,'target','Целевой CAC|Target CAC',1))+table(['Поток|Stream','₽','Активации|Active','CAC'],[['Scale',money(a*g.scale),fmt(a,1),money(g.scale)],['Test',money(b*g.trial),fmt(b,1),money(g.trial)],['Blended',money(g.budget),fmt(a+b,1),money(c)]],2)+note(t('Максимум на тесты при постоянных CAC · |Max test share at fixed CAC · ')+(max===null?t('Цель недостижима|Infeasible'):percent(max)))+(c>g.target?warn(t('Целевой CAC превышен|Above target CAC')):''))+
+ sec('Контрольная группа|Holdout test',fields(['n1','x1','n0','x0'].map((k,i)=>num(g,k,['Тест, человек|Test size','Активации теста|Test conversions','Контроль, человек|Control size','Активации контроля|Control conversions'][i],i%2?0:1,1e9,1)).join('')+num(g,'exp','Затраты теста, ₽|Test cost, ₽'))+(ok?table(['CR test','CR control','Δ п.п.|Δ pp','Доп. активы|Extra active','iCAC'],[[percent(u),percent(v),fmt((u-v)*100,2),fmt(x,2),money(div(g.exp,x))]]):warn(t('Активаций больше, чем участников.|Conversions exceed participants.')))+line('Оценка для сопоставимых случайных групп. Значимость не проверяется. Бюджет теста не добавляется в P&L.|Point estimate for random comparable groups. Significance not tested. No automatic transfer to P&L.'))}
+function pnl(){let a=days.map((_,i)=>{let b=plans[ci].map(x=>calc(x).rows[i].cost),v=portfolio(b,i);return {...v,revenue:g.unit*v.o,delivery:(g.unit-s.rows[i].margin)*v.o,profit:v.net-g.overhead,be:div(v.con-g.overhead,v.a),bo:div(v.con-g.overhead,v.o)}})
+return sec('Вклад запуска в результат города|City launch contribution',fields(num(g,'unit','Выручка за заказ, ₽|Revenue per order, ₽')+num(g,'overhead','Разовые накладные, ₽|One-off overhead, ₽'))+line('Прямые затраты выводятся из выручки и заданного вклада за заказ. Изменение выручки при фиксированном вкладе не меняет прибыль. Налоги и общие расходы компании исключены.|Direct costs are implied by revenue less input unit contribution. Changing revenue at fixed contribution leaves profit unchanged. Excludes tax and corporate costs.')+(a.some(v=>v.delivery<0)?warn(t('Вклад выше выручки. Проверьте предпосылки.|Contribution exceeds revenue. Check inputs.')):'')+table(['₽',...days.map((_,i)=>D(i))],[['Выручка|Revenue','revenue'],['Прямые расходы|Direct costs','delivery'],['Вклад|Contribution','con'],['Привлечение|Acquisition','cost'],['После привлечения|After acquisition','net'],['Накладные|Overhead','fixed'],['Результат|Profit','profit'],['Break-even CAC','be'],['Break-even CPIO','bo']].map(([l,k])=>[t(l),...a.map(v=>money(k==='fixed'?g.overhead:v[k]))]),6)+note(t('Первый прибыльный горизонт с учётом накладных · |First nonnegative horizon including overhead · ')+(a.some(v=>v.profit>=0&&v.cost>0)?D(a.findIndex(v=>v.profit>=0&&v.cost>0)):'—')))}
+function heat(){let keys=['roi','retention','cac','cpio','orders','net','actives'],key=keys[g.metric],data=cohorts.length?cohorts:Array.from({length:6},(_,m)=>R.rows.map((v,i)=>{let a=v.grossA*(1-m*.04),o=v.addedO*(1-m*.06),net=o*s.rows[i].margin-v.cost;return {lead:'2025-0'+(m+1),activation:'2025-0'+(m+1+(m%2)),day:v.d,cost:v.cost,actives:a,retained:a*[.85,.78,.6,.42,.29][i],orders:o,contribution:net+v.cost,status:days[i]<=[360,180,90,90,30,20][m]?'observed':'forecast'}})).flat();
+ let groups={};for(let x of data){let m=x[g.anchor?'activation':'lead'],a=groups[m]??={},v=a[x.day]??={cost:0,actives:0,orders:0,retained:0,contribution:0};for(let k in v)if(k!=='f')v[k]+=x[k];v.f=v.f||x.status==='forecast'}
+ let rows=Object.keys(groups).sort().map(m=>{let pay='—';let cells=days.map(day=>{let x=groups[m][day];if(!x)return '—';let net=x.contribution-x.cost,y=({...x,net,roi:div(net,x.cost),retention:div(x.retained,x.actives),cac:div(x.cost,x.actives),cpio:div(x.cost,x.orders)})[key];
+ if(pay==='—'&&x.cost>0&&net>=0)pay='D'+day+(x.f?' *':'');return y==null?'—':'<span style="display:block;border-radius:6px;padding:6px;background:color-mix(in srgb,var(--'+(y<0?'r':'a')+') '+(8+Math.min(30,Math.abs(y)*(['retention','roi'].includes(key)?17:.015)))+'%,transparent)">'+(g.metric<2?percent(y):[2,3,5].includes(g.metric)?money(y):fmt(y,1))+(x.f?' *':'')+'</span>'});return [m,...cells,pay]});
+ return sec('Матрица когорт|Cohort matrix','<div class="tools">'+opt('metric',['ROI','Retention','CAC','CPIO',t('Доп. заказы|Extra orders'),t('Вклад после затрат|Net'),t('Активации|Activations')],g.metric)+opt('anchor',[t('Месяц лида|Lead month'),t('Месяц активации|Activation month')],g.anchor)+btn('sampleco','CSV ↓')+upload('co')+(cohorts.length?btn('clear',t('Убрать CSV|Clear CSV')):'')+'</div>'+line(cohorts.length?'CSV · отдельная выборка для всех строк файла, без фильтров города и канала.|CSV · independent dataset, all rows, no city or channel filter.':'Демо выбранного канала. Строки имитируют историю и прогноз, реальные данные не используются.|Selected channel demo. Both history and forecasts are simulated.')+table(['Месяц|Month',...days.map((_,i)=>D(i)),'Payback'],rows)+line('* Прогноз, включая смешанные группы. Прочерк — нет данных. Насыщенность цвета показывает величину. Дни считаются от запуска. Смена месяца только перегруппировывает строки.|* Forecast including mixed groups. Dash means unavailable. Color intensity indicates magnitude. Days since launch. Month selector regroups rows only.'))}
+
+const keys=['volume','baseLead','clickLead','leadActive','cap','leadDays','needDays','cpc','cpl','bonus','x','window','partner','fixed','bend','min','max','actual','passed','after','media'],rk=rowDefs.map(x=>x[0]),ph=['channel','day','mode','override',...keys,...rk.map(x=>'d_'+x)],coh=['lead','activation','day','cost','actives','retained','orders','contribution','status'],ids=['referral','reactivation','avito','hh','vk','direct','partners'];
+function sheet(){return [ph,...plans[ci].flatMap((a,i)=>a.rows.map(x=>[ids[i],x.d,a.mode==='Нет'?'none':a.mode,+a.override,...keys.map(k=>a[k]),...rk.map(k=>x[k])]))]}
+function save(data,n){let csv=data.map(a=>a.map(x=>{let v=String(x??'');return /[",\n]/.test(v)?'"'+v.replaceAll('"','""')+'"':v}).join(',')).join('\r\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download=n+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function upload(k){return '<label class="upload">'+t('Загрузить CSV|Import CSV')+'<input hidden type="file" accept=".csv" data-file="'+k+'"></label>'}
+function valid(a){let Z=calc(a);return a.min<=a.max&&a.passed<=a.actual&&a.rows.every((x,i)=>Z.rows[i].grossO!=null&&(!a.override&&!Z.targetMatch&&a.i<2||Z.rows[i].cost!=null)&&x.other<=x.demand&&(!i||x.demand>=a.rows[i-1].demand))&&(!a.override||a.i>=2||Z.payoutCurve)}
+function readCSV(str,kind){let bad=()=>{throw Error('CSV')},co=kind==='co',h=co?coh:ph,lines=str.trim().split(/\r?\n/),sep=lines[0].includes(';')?';':',',split=l=>l.split(sep).map(v=>v.trim().replace(/^"|"$/g,''));if(split(lines.shift()).join()!=h.join()||!lines.length||lines.length>50000)bad();
+ let copy=structuredClone(plans[ci]),seen=new Set(),base={},shared={},hist=[];
+ for(let l of lines){let v=split(l);if(v.length!==h.length)bad();let x=Object.fromEntries(h.map((k,i)=>[k,v[i]])),day=days.indexOf(+x.day);if(day<0)bad();
+ function numeric(k,min=0,max=1e10){let y=x[k].replace(',','.');if(!/^-?\d+(\.\d+)?$/.test(y)||+y<min||+y>max)bad();return +y}
+ if(co){if(![x.lead,x.activation].every(m=>/^\d{4}-(0[1-9]|1[012])$/.test(m))||x.activation<x.lead||!['observed','forecast'].includes(x.status))bad();for(let k of coh.slice(2,8))x[k]=numeric(k,k==='contribution'?-1e10:0);if(x.retained>x.actives)bad();let key=x.lead+x.activation+x.day;if(seen.has(key))bad();seen.add(key);hist.push(x);continue}
+ let i=ids.indexOf(x.channel),a=copy[i];if(i<0||seen.has(i+'-'+day)||!['none','CPL','CPC'].includes(x.mode)||!['0','1'].includes(x.override))bad();seen.add(i+'-'+day);
+ let header=v.slice(2,4+keys.length).join();if(base[i]&&base[i]!==header)bad();base[i]=header;
+ for(let k of keys)a[k]=numeric(k,['x','window','actual','bend'].includes(k)?1:0,['leadActive','baseLead','clickLead','after'].includes(k)?100:k==='bend'?99:['min','max'].includes(k)?1000:1e10);
+ if(!Number.isInteger(a.actual)||!Number.isInteger(a.passed)||((i<2||i===6)&&a.media))bad();
+ a.override=!!+x.override;a.mode=x.mode==='none'?'Нет':x.mode;a.proxy=false;
+ for(let [k,,m] of rowDefs)a.rows[day][k]=numeric('d_'+k,k==='margin'?-1e8:0,m);
+ let common=v.slice(-5).join();if(shared[day]&&shared[day]!==common)bad();shared[day]=common}
+ if(co)cohorts=hist;else {if(seen.size!==35||!copy.every(a=>valid(a)&&calc(a).rows.every(x=>x.cost!=null)))bad();plans[ci]=copy;imported=true}dirty=true}
+function methods(){return modelReport()+[
+['Как читать расчёт|Reading the model','План — один запуск, ₽, D20–D360. Обзор и P&L объединяют семь каналов. Остальные расчёты используют выбранный канал либо собственные входы. Прочерк — нет знаменателя или данных. Реактивации учитываются как возвраты. Учитывайте пересечение аудиторий до ввода.|One launch in RUB, D20–D360. Overview and P&L combine seven channels. Other tools use the selected channel or separate inputs. A dash means missing data or denominator. Reactivations are returns. Deduplicate audiences before entry.'],
+['01 · CAC / CPIO / ROI','Расход = реклама + выплаты + фиксированные затраты. CAC = расход / валовые активации. CPIO = расход / дополнительные заказы. Доп. заказы = минимум из остатка спроса и суммы заказов с поправкой на инкрементальность. ROI = (вклад за заказ × доп. заказы − расход) / расход. Окупаемость проверяется только на пяти горизонтах.|Spend = media + payouts + fixed. CAC = spend / gross activations. CPIO = spend / incremental orders. Incremental orders are capped once by residual demand. ROI = (unit contribution × incremental orders − spend) / spend. Payback checked at five horizons.'],
+['02 · Прогноз|02 · Early forecast','Лиды × доля прошедших этап × историческая конверсия × доля вышедших к дате. Лимит активов применяется до доли выхода. Сравнивайте когорты одного возраста. Бонус = итоговые активы × доля выплат × ставка. Для партнёров берём среднее по курьерам после ограничения каждого 100 заказами. Данные для такого среднего вводятся вручную.|Leads × completion share × historical conversion × activation share to date. Apply cap before timing. Use equal-age cohorts. Reward = final active × payout share × rate. Partner payout uses the supplied average of individually capped orders (100 each).'],
+['03 · Предельные метрики|03 · Marginal metrics','Предельный CAC = Δ расходов / Δ активаций. При переходе со 100 до 130 тыс. ₽ и со 100 до 115 курьеров это 2 000 ₽ против среднего CAC 1 130 ₽. Для CPIO берём прирост доп. заказов, для ROI — изменение чистого вклада / шаг. Нулевой прирост не даёт конечной стоимости.|Marginal CAC = change in spend / change in activations. From 100k to 130k and 100 to 115 couriers this is ₽2,000 vs ₽1,130 average. Marginal CPIO uses added incremental orders. Marginal ROI = net change / step. Flat volume has no finite marginal cost.'],
+['04 · Кривая и оптимизация|04 · Response and allocation','A = min(лимит к дате, A₀ × z / (1 − k + k × z)). z — отношение расходов сверх фиксированных к плановым переменным затратам, k — введённое насыщение / 100. Требуется положительная переменная база. Оптимизатор добавляет деньги туда, где максимален прирост цели на рубль, без гарантии глобального оптимума. Это сценарий полной стоимости, а не переоценка контрактных ставок. Кривая не обучена на истории и не является MMM.|A = min(cap to date, A₀ × z / (1 − k + k × z)). z is spend above fixed cost relative to baseline variable spend, k is curvature / 100. Requires positive variable baseline. Greedy allocation by objective gain per ruble has no global guarantee. All-in scenario, no contract repricing. This is not a fitted MMM.'],
+['05 · Импорт и сохранение|05 · Import and storage','Скачайте CSV плана. Оставьте заголовки, 7 каналов × 5 дней и одинаковые поля канала на всех сроках. Последние пять столбцов общие для города в пределах дня. Доли вводятся от 0 до 100. UTF-8, запятая и точка либо точка с запятой и десятичная запятая. Импорт заменяет выбранный город. В когортах одна строка на пару месяцев и день, retained ≤ actives, orders — дополнительные, contribution — до привлечения. Данные не отправляются в сеть. Перед закрытием выгрузите план и результаты.|Use Plan CSV with original headers, 7 channels × 5 days. Repeat channel fields across days and last five city fields across channels per day. Shares use 0–100. UTF-8 CSV with decimal point or semicolon with decimal comma. Import replaces the selected city. Cohorts use one row per month pair and day, retained ≤ actives, incremental orders and pre-acquisition contribution. No network. Export before closing.']
+ ].map(([l,x])=>sec(l,line(x))).join('')}
+const simulation={
+  "report": {
+    "geos": 12,
+    "weeks": 130,
+    "holdout": "2025-03-31",
+    "end": "2025-06-23",
+    "wape": 0.01940850940891378,
+    "baseline": 0.034203855567237665,
+    "decay": 0.15,
+    "multiplier": 1,
+    "validation": 0.01867856933990731,
+    "condition": 1.339823765270552
+  },
+  "media": [
+    {
+      "channel": "search",
+      "coefficient": 44.30237379070385,
+      "half_stock": 39336.86293883599,
+      "spend": 5357858.0,
+      "modeled_effect": 3244.620904719082,
+      "cost_per_modeled_activation": 1651.3047771489598
+    },
+    {
+      "channel": "social",
+      "coefficient": 27.62195088226745,
+      "half_stock": 40059.565900271235,
+      "spend": 5604112.0,
+      "modeled_effect": 2022.1075075466915,
+      "cost_per_modeled_activation": 2771.4213903489
+    },
+    {
+      "channel": "jobs",
+      "coefficient": 24.101515033364947,
+      "half_stock": 39600.74297046878,
+      "spend": 5283316.0,
+      "modeled_effect": 1729.958066630927,
+      "cost_per_modeled_activation": 3054.01391045807
+    },
+    {
+      "channel": "partnerships",
+      "coefficient": 15.741105725304024,
+      "half_stock": 40347.36017297192,
+      "spend": 5512581.0,
+      "modeled_effect": 1151.4729364455602,
+      "cost_per_modeled_activation": 4787.4169036196245
+    }
+  ],
+  "weekly": [
+    {
+      "week": "2025-03-31",
+      "actual": 2106.0,
+      "prediction": 2108.1735756703447,
+      "baseline": 2095.789957714195
+    },
+    {
+      "week": "2025-04-07",
+      "actual": 2149.0,
+      "prediction": 2155.411405533063,
+      "baseline": 2116.6543078414657
+    },
+    {
+      "week": "2025-04-14",
+      "actual": 2083.0,
+      "prediction": 2077.4706878764346,
+      "baseline": 2059.3930456909657
+    },
+    {
+      "week": "2025-04-21",
+      "actual": 2017.0,
+      "prediction": 2042.5441026792575,
+      "baseline": 2057.8195794086137
+    },
+    {
+      "week": "2025-04-28",
+      "actual": 2057.0,
+      "prediction": 2071.159229074751,
+      "baseline": 2077.49754335454
+    },
+    {
+      "week": "2025-05-05",
+      "actual": 2071.0,
+      "prediction": 2074.1431863744883,
+      "baseline": 2050.826216615272
+    },
+    {
+      "week": "2025-05-12",
+      "actual": 2070.0,
+      "prediction": 2071.335686386834,
+      "baseline": 2067.8389615659175
+    },
+    {
+      "week": "2025-05-19",
+      "actual": 2020.0,
+      "prediction": 2032.6595262966673,
+      "baseline": 2021.8858067584233
+    },
+    {
+      "week": "2025-05-26",
+      "actual": 2021.0,
+      "prediction": 2020.2705150162396,
+      "baseline": 2023.2928036011083
+    },
+    {
+      "week": "2025-06-02",
+      "actual": 2035.0,
+      "prediction": 2047.9709918236272,
+      "baseline": 2046.659838778396
+    },
+    {
+      "week": "2025-06-09",
+      "actual": 2007.0,
+      "prediction": 1993.5710183263095,
+      "baseline": 2005.0615579239222
+    },
+    {
+      "week": "2025-06-16",
+      "actual": 2001.0,
+      "prediction": 1998.2041426163041,
+      "baseline": 1992.3916692326418
+    },
+    {
+      "week": "2025-06-23",
+      "actual": 2023.0,
+      "prediction": 2035.5052103638695,
+      "baseline": 2005.486219246907
+    }
+  ],
+  "mode": "synthetic"
+};function modelReport(){
+ const {report:m,media,weekly:w}=simulation,rs=media.map(x=>[x.channel,money(x.spend),fmt(x.modeled_effect,1),money(x.cost_per_modeled_activation),money(x.half_stock)]);
+ return sec('MMM · проверка на синтетических данных|MMM · synthetic validation',line('Отдельная модель Python. 12 условных регионов × 130 недель. Первые 104 недели — оценка, следующие 13 — подбор параметров, последние 13 — независимая проверка. Недельные расходы и спрос на проверке известны. Модель не меняет параметры калькулятора.|Separate Python model. 12 fictional markets × 130 weeks. Train on 104, tune on 13, test on 13 weeks with known spend and demand. These results do not set calculator inputs.')+
+ row('WAPE · MMM',percent(m.wape))+row(t('WAPE · без каналов|WAPE · no media'),percent(m.baseline))+line('Ошибка WAPE — сумма абсолютных ошибок по городам и неделям, делённая на сумму активаций. Ниже недельные итоги за контрольный период.|WAPE sums absolute errors by city and week and divides by total activations. Rows below show weekly totals for the holdout.')+
+ table(['Канал|Channel','₽','Вклад, активации|Modeled activations','₽ / активацию|₽ per activation','H · ₽'],rs)+line('Для каждого канала накопленное воздействие S = расход + 0,15 × S прошлой недели. В регрессию входит S / (S + H). H — уровень половины максимального эффекта. Вклад учитывает остаточный эффект прошлых недель. Это оценка модели, причинность не проверялась.|Carryover S = spend + 0.15 × prior S. Regression uses S / (S + H), where H is the half-response stock. Modeled contributions include carryover. No causal identification.')+
+ '<details><summary>'+t('Проверочные недели|Holdout weeks')+'</summary>'+table(['Неделя|Week','Факт демо|Demo actual','MMM','База|Baseline'],w.map(x=>[x.week,fmt(x.actual),fmt(x.prediction),fmt(x.baseline)]))+'</details>')}
+function draw(){setup();document.body.classList.toggle('dark',dark);document.documentElement.lang=en?'en':'ru';refs=[];exportRows=[[t(sections[page]),city(ci),cn(ch),D(j),dirty?'Scenario':'Synthetic'],['Parameter','Value'],...Object.entries(g)];$('nav').innerHTML=sections.map((x,i)=>btn('p'+i,'<b>'+String(i+1).padStart(2,'0')+'</b>'+t(x),i===page?'active':'')).join('');
+ $('head').innerHTML='<div class="tools">'+opt('city',[0,1,2].map(city),ci)+opt('channel',ids.map((_,i)=>cn(i)),ch)+opt('day',days.map((_,i)=>D(i)),j)+'</div><div class="tools">'+btn('lang',en?'RU':'EN')+btn('dark',dark?'☀':'☾')+btn('plan',t('План ↓|Plan ↓'))+upload('plan')+btn('export',t('Результат ↓|Results ↓'),'primary')+'</div>';
+ let ok=pool.every(x=>x.cost!=null&&x.grossO!=null);
+ let content=!ok&&[0,2,3,5,8].includes(page)?warn(t('Подтвердите доли выплат в юнит-экономике: |Verify payouts in Unit economics: ')+pool.map((x,i)=>x.cost==null?cn(i):'').filter(Boolean).join(', '))+btn('p1',t('Настроить|Edit')):[overview,unit,optimizer,saturation,heat,scenarios,creative,experiment,pnl,methods][page]();
+ $('view').innerHTML='<div class="title"><div class="tag">'+t('Инвестиции в рост|Growth investment')+' / '+String(page+1).padStart(2,'0')+'</div><div class="row"><h1>'+t(sections[page])+'</h1><span class="badge">'+t(dirty?'Сценарий · ваши параметры|Scenario · edited inputs':'Демо · синтетические данные|Demo · synthetic data')+'</span></div>'+line([0,2,8].includes(page)?'Весь город · семь каналов|All city channels · 7':[1,3,5].includes(page)?cn(ch)+' · '+city(ci):'Самостоятельный модуль|Standalone module')+'</div>'+content;
+ $('foot').textContent=t('Автономная версия · Изменения хранятся до закрытия страницы. Расчёты обновляются после Enter или выхода из поля.|Offline · Edits last until reload. Press Enter or leave a field to update.') }
+document.addEventListener('mousedown',e=>{if(document.activeElement?.type==='number'&&e.target.closest('button')){let a=e.target.closest('button').dataset.act;e.preventDefault();document.activeElement.blur();document.querySelector('[data-act="'+a+'"]')?.click()}})
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.type==='number')e.target.blur()})
+document.addEventListener('click',e=>{let k=e.target.closest('button')?.dataset.act;if(!k)return;$('msg').textContent='';
+ if(/^p\d$/.test(k)){page=+k[1];window.scrollTo(0,0)}
+ else if(k==='lang')en=!en;else if(k==='dark')dark=!dark;else if(k==='plan')return save(sheet(),'plan-'+ci);else if(k==='export')return save(exportRows,'results-'+page);else if(k==='sampleco')return save(cohorts.length?[coh,...cohorts.map(r=>coh.map(k=>r[k]))]:[coh,['2025-01','2025-01',20,50000,50,40,300,33000,'observed'],['2025-01','2025-01',90,65000,65,35,1600,176000,'forecast']],'cohorts');else if(k==='tags')return save([['audience','pain','promise','actor','format','version','spend','activations','winner'],['students','cash','flexibility','courier','video','A',3000,3,1]],'tags');else if(k==='clear')cohorts=[];else if(k==='reset'){let a=seed()[ci][ch];for(let i=0;i<5;i++)for(let [key] of rowDefs.slice(-5))a.rows[i][key]=s.rows[i][key];plans[ci][ch]=a}
+ draw();if(/^p\d$/.test(k)&&window.innerWidth<=860)document.querySelector('.active').scrollIntoView({block:'nearest',inline:'center'})});
+document.addEventListener('change',async e=>{let el=e.target,{id,opt:k,file,range}=el.dataset,v=Number(el.value);$('msg').textContent='';
+ if(file){if(!el.files.length)return;try{if(el.files[0].size>8000000)throw Error();readCSV(await el.files[0].text(),file);$('msg').textContent=t('CSV загружен|CSV imported')}catch{$('msg').textContent=t('CSV отклонён. Проверьте формат по шаблону и ограничения в методологии.|CSV rejected. Check template and limits in Methodology.')}draw();return}
+ if(id!==undefined){let [o,key]=refs[id],old=o[key];o[key]=v;
+ if(el.value===''||!el.validity.valid||!valid(s)){o[key]=old;el.value=old;$('msg').textContent=t('Значение отклонено. Проверьте границы, накопительные ряды, выплаты и число лидов.|Invalid value. Check limits, cumulative values, payouts and lead counts.');return}
+ if(rowDefs.slice(-5).some(a=>a[0]===key)&&s.rows.includes(o))for(let a of plans[ci])a.rows[s.rows.indexOf(o)][key]=v;dirty=true}
+ if(range)g[range]=v;
+ if(k==='mode'||k==='override'||range)dirty=true;if(k==='city')ci=v;else if(k==='channel')ch=v;else if(k==='day')j=v;else if(k==='mode')s.mode=['CPC','CPL','Нет'][v];else if(k==='override'){s.override=!!v;if(!valid(s)){s.override=false;$('msg').textContent=t('Проверьте кривую выплат|Check payout schedule')}}else if(k)g[k]=v;
+ draw()});
+draw();
+</script></body></html>
