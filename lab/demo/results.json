@@ -1,0 +1,129 @@
+{
+  "report": {
+    "geos": 12,
+    "weeks": 130,
+    "holdout": "2025-03-31",
+    "end": "2025-06-23",
+    "wape": 0.01940850940891378,
+    "baseline": 0.034203855567237665,
+    "decay": 0.15,
+    "multiplier": 1,
+    "validation": 0.01867856933990731,
+    "condition": 1.339823765270552
+  },
+  "media": [
+    {
+      "channel": "search",
+      "coefficient": 44.30237379070385,
+      "half_stock": 39336.86293883599,
+      "spend": 5357858.0,
+      "modeled_effect": 3244.620904719082,
+      "cost_per_modeled_activation": 1651.3047771489598
+    },
+    {
+      "channel": "social",
+      "coefficient": 27.62195088226745,
+      "half_stock": 40059.565900271235,
+      "spend": 5604112.0,
+      "modeled_effect": 2022.1075075466915,
+      "cost_per_modeled_activation": 2771.4213903489
+    },
+    {
+      "channel": "jobs",
+      "coefficient": 24.101515033364947,
+      "half_stock": 39600.74297046878,
+      "spend": 5283316.0,
+      "modeled_effect": 1729.958066630927,
+      "cost_per_modeled_activation": 3054.01391045807
+    },
+    {
+      "channel": "partnerships",
+      "coefficient": 15.741105725304024,
+      "half_stock": 40347.36017297192,
+      "spend": 5512581.0,
+      "modeled_effect": 1151.4729364455602,
+      "cost_per_modeled_activation": 4787.4169036196245
+    }
+  ],
+  "weekly": [
+    {
+      "week": "2025-03-31",
+      "actual": 2106.0,
+      "prediction": 2108.1735756703447,
+      "baseline": 2095.789957714195
+    },
+    {
+      "week": "2025-04-07",
+      "actual": 2149.0,
+      "prediction": 2155.411405533063,
+      "baseline": 2116.6543078414657
+    },
+    {
+      "week": "2025-04-14",
+      "actual": 2083.0,
+      "prediction": 2077.4706878764346,
+      "baseline": 2059.3930456909657
+    },
+    {
+      "week": "2025-04-21",
+      "actual": 2017.0,
+      "prediction": 2042.5441026792575,
+      "baseline": 2057.8195794086137
+    },
+    {
+      "week": "2025-04-28",
+      "actual": 2057.0,
+      "prediction": 2071.159229074751,
+      "baseline": 2077.49754335454
+    },
+    {
+      "week": "2025-05-05",
+      "actual": 2071.0,
+      "prediction": 2074.1431863744883,
+      "baseline": 2050.826216615272
+    },
+    {
+      "week": "2025-05-12",
+      "actual": 2070.0,
+      "prediction": 2071.335686386834,
+      "baseline": 2067.8389615659175
+    },
+    {
+      "week": "2025-05-19",
+      "actual": 2020.0,
+      "prediction": 2032.6595262966673,
+      "baseline": 2021.8858067584233
+    },
+    {
+      "week": "2025-05-26",
+      "actual": 2021.0,
+      "prediction": 2020.2705150162396,
+      "baseline": 2023.2928036011083
+    },
+    {
+      "week": "2025-06-02",
+      "actual": 2035.0,
+      "prediction": 2047.9709918236272,
+      "baseline": 2046.659838778396
+    },
+    {
+      "week": "2025-06-09",
+      "actual": 2007.0,
+      "prediction": 1993.5710183263095,
+      "baseline": 2005.0615579239222
+    },
+    {
+      "week": "2025-06-16",
+      "actual": 2001.0,
+      "prediction": 1998.2041426163041,
+      "baseline": 1992.3916692326418
+    },
+    {
+      "week": "2025-06-23",
+      "actual": 2023.0,
+      "prediction": 2035.5052103638695,
+      "baseline": 2005.486219246907
+    }
+  ],
+  "mode": "synthetic"
+}
